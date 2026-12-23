@@ -2,42 +2,89 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vale por un regalo de Navidad</title>
-<meta name="claude:search" content="Un vale de regalo navideño exageradamente brillante y recargado, para abrir desde un código QR. Dice que vale por un regalo de Navidad, con destellos, corazones, estrellas y nieve animada sobre un fondo rojo y dorado. Parecido a una tarjeta de regalo o gift card.">
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Bungee&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Un vale de regalo navideño sorpresa que se abre con un botón. Al tocarlo aparece un fondo de acuarelas, una manada de caballos galopando y el mensaje de mucho arte por delante. Parecido a una tarjeta de regalo animada.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Bungee&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;font:17px/1.4 system-ui,sans-serif;color:#fff;
-background:radial-gradient(circle at 50% 35%,#ff3d6e 0,#c3002f 40%,#5a0018 100%)}
-.rays{position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffffff14 0 8deg,transparent 8deg 16deg);animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
-.card{position:relative;width:min(92vw,520px);padding:34px 22px 30px;text-align:center;border-radius:32px;
-background:linear-gradient(160deg,#ffe58a,#ffbf1f 45%,#ff9f00);color:#5a0018;
-box-shadow:0 0 0 6px #fff,0 0 0 12px #ff2d55,0 0 60px 20px #ffd76a99,0 30px 60px #0008}
-.crown{font-size:56px;line-height:1}
-.para{display:inline-block;margin:10px 0 4px;padding:6px 22px;border-radius:99px;background:#5a0018;color:#ffe58a;font:22px Bungee,sans-serif}
-.who{font:clamp(34px,10vw,52px)/1.05 Lobster,cursive;color:#c3002f;text-shadow:3px 3px 0 #fff,6px 6px 0 #ff2d5566}
-h1{margin:18px 0 6px;font:clamp(30px,9vw,48px)/1.02 Bungee,sans-serif;color:#fff;-webkit-text-stroke:2px #5a0018;text-shadow:5px 5px 0 #5a0018}
-.sub{font:clamp(26px,8vw,40px) Lobster,cursive;color:#0b6b2f;text-shadow:2px 2px 0 #fff}
-.foot{margin-top:18px;font-weight:800;letter-spacing:.02em}
-.s{position:fixed;pointer-events:none;color:#fff;animation:fall linear infinite;top:-5vh}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.tw{position:absolute;font-size:28px;animation:tw 1.6s ease-in-out infinite}
-@keyframes tw{50%{transform:scale(.4);opacity:.3}}
-@media(prefers-reduced-motion:reduce){.rays,.s,.tw{animation:none}}
+body{margin:0;min-height:100svh;overflow-x:hidden;font:17px/1.4 system-ui,sans-serif;color:#3a1030;background:#fffaf3}
+.wc{position:fixed;inset:0;overflow:hidden;z-index:0}
+.wc i{position:absolute;border-radius:50%;filter:blur(28px);opacity:.55;mix-blend-mode:multiply;animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(30px,-40px) scale(1.15)}}
+.paper{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+background-image:radial-gradient(#0000 60%,#a0806022),repeating-radial-gradient(circle at 30% 40%,#0000 0 3px,#7a5a3a08 3px 4px)}
+main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+#intro{text-align:center}
+#intro p{font:clamp(28px,8vw,44px) Lobster,cursive;margin:0 0 18px;color:#7a1450}
+#btn{font:clamp(30px,10vw,54px) Bungee,sans-serif;padding:22px 40px;border:0;border-radius:999px;cursor:pointer;color:#fff;
+background:linear-gradient(135deg,#ff4f8b,#ff9a3c,#ffd23f,#4fd1a5,#4aa3ff,#a66bff);background-size:300% 300%;
+box-shadow:0 10px 0 #7a1450,0 20px 40px #7a145055;animation:pulse 1.2s ease-in-out infinite,grad 4s linear infinite}
+#btn:active{transform:translateY(6px);box-shadow:0 4px 0 #7a1450}
+#btn:focus-visible{outline:4px solid #4aa3ff;outline-offset:6px}
+@keyframes pulse{50%{scale:1.08}}@keyframes grad{to{background-position:300% 0}}
+#vale{display:none;width:min(94vw,560px);text-align:center}
+.open #intro{display:none}.open #vale{display:block;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.card{position:relative;padding:28px 20px 26px;border-radius:30px;background:#fffdf8e6;
+box-shadow:0 0 0 5px #fff,0 0 0 10px #ff7aa8,0 20px 50px #7a145044}
+.card::before{content:"";position:absolute;inset:-18px;z-index:-1;border-radius:44px;
+background:conic-gradient(#ff8fb3,#ffc46b,#fff07a,#8fe3c0,#8fc8ff,#c9a2ff,#ff8fb3);filter:blur(18px);opacity:.8}
+.para{display:inline-block;padding:4px 20px;border-radius:99px;background:#7a1450;color:#ffe58a;font:20px Bungee,sans-serif}
+.who{font:clamp(32px,9vw,48px)/1.05 Lobster,cursive;color:#c3005a;margin:4px 0 8px}
+h1{margin:10px 0 0;font:clamp(28px,8.5vw,44px)/1.02 Bungee,sans-serif;color:#fff;-webkit-text-stroke:2px #7a1450;text-shadow:4px 4px 0 #7a1450}
+.sub{font:clamp(24px,7vw,36px) Lobster,cursive;color:#0b7a4a}
+.arte{margin:18px 0 10px;font:clamp(40px,12vw,68px)/1 Caveat,cursive;
+background:linear-gradient(90deg,#e8336f,#ff8a00,#e6b800,#18a875,#2b7fe0,#8b4fe0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.paint{font-size:34px;letter-spacing:6px}
+.de{margin-top:10px}
+.sw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.sw span{width:70px;padding-top:56px;background:linear-gradient(var(--c) 0 56px,#fff 56px);border-radius:6px;box-shadow:0 3px 10px #0002;font:700 10px/1.2 system-ui;padding-bottom:6px;color:#333;text-align:left;padding-left:6px;transform:rotate(calc(var(--r,0)*1deg))}
+.sw span:nth-child(odd){--r:-4}.sw span:nth-child(even){--r:3}
+.bez{width:min(80%,300px);height:60px;overflow:visible;margin:4px auto 0;display:block}
+.santa{font-size:64px;line-height:1;margin-top:8px;animation:wob 1.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(10deg) translateY(-6px)}}
+.foot{margin-top:10px;font-weight:800}
+.herd{position:fixed;left:0;right:0;z-index:3;pointer-events:none;height:70px;display:none}
+.open .herd{display:block}
+.herd span{position:absolute;font-size:var(--s);bottom:0;animation:gallop var(--d) linear infinite;animation-delay:var(--dl);transform:scaleX(-1)}
+@keyframes gallop{from{left:-15%}to{left:110%}}
+.herd span b{display:inline-block;animation:hop .35s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-12px)}}
+.conf{position:fixed;top:-6vh;z-index:3;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<div class="rays"></div>
-<div class="card">
-<span class="tw" style="left:14px;top:14px">✦</span><span class="tw" style="right:16px;top:20px;animation-delay:.5s">✦</span>
-<span class="tw" style="left:20px;bottom:18px;animation-delay:.9s">✦</span><span class="tw" style="right:18px;bottom:14px;animation-delay:.2s">✦</span>
-<div class="crown">👑</div>
+<div class="wc" id="wc"></div><div class="paper"></div>
+<div class="herd" style="top:6vh" id="h1"></div>
+<div class="herd" style="bottom:4vh" id="h2"></div>
+<main>
+<div id="intro">
+<div style="font-size:80px">🎅</div><p>Rorra, Papá Noel te dejó algo…</p>
+<button id="btn" type="button">¡CLICKEÁ!</button>
+</div>
+<div id="vale"><div class="card">
 <div class="para">PARA</div>
 <div class="who">la Rorra del Chino</div>
 <h1>VALE POR UN REGALO</h1>
-<div class="sub">de Navidad 🎄</div>
-<div class="para">DE</div>
+<div class="santa">🎅</div><div class="sub">de Navidad 🎄</div>
+<div class="arte">¡Mucho arte por delante!</div>
+<div class="sw"><span style="--c:#e8336f">ROSA<br>2027</span><span style="--c:#ff8a00">NARANJA<br>2027</span><span style="--c:#18a875">VERDE<br>2027</span><span style="--c:#2b7fe0">AZUL<br>2027</span></div>
+<svg class="bez" viewBox="0 0 300 70" aria-hidden="true"><path d="M20 55 C90 -10 200 80 280 15" fill="none" stroke="#7a1450" stroke-width="4"/><line x1="20" y1="55" x2="90" y2="-10" stroke="#2b7fe0" stroke-width="2"/><line x1="280" y1="15" x2="200" y2="80" stroke="#2b7fe0" stroke-width="2"/><rect x="14" y="49" width="12" height="12" fill="#fff" stroke="#2b7fe0" stroke-width="2"/><rect x="274" y="9" width="12" height="12" fill="#fff" stroke="#2b7fe0" stroke-width="2"/><circle cx="90" cy="-10" r="5" fill="#2b7fe0" transform="translate(0,14)"/><circle cx="200" cy="66" r="5" fill="#2b7fe0"/></svg>
+<div class="paint">🎅🐎🎨✏️📐🖌️🐴🎅</div>
+<div class="de"><span class="para">DE</span></div>
 <div class="who">el Chino</div>
 <div class="foot">✨💖 Con todo mi amor 💖✨</div>
-</div>
-<script>{const c='❄✦❤★✧';for(let i=0;i<40;i++){const s=document.createElement('span');s.className='s';s.textContent=c[i%c.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*22)+'px';s.style.animationDuration=(5+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.5+Math.random()*.5;document.body.appendChild(s)}}</script>
+</div></div>
+</main>
+<script>{
+const cols=['#ff7aa8','#ffb35c','#ffe26b','#7fdcb5','#7fb8ff','#b98cff','#ff9e9e','#9be7ff'];
+const wc=document.getElementById('wc');
+for(let i=0;i<16;i++){const b=document.createElement('i');const s=30+Math.random()*45;
+b.style.cssText=`width:${s}vmax;height:${s*(.6+Math.random()*.6)}vmax;left:${Math.random()*90-20}%;top:${Math.random()*90-20}%;background:${cols[i%cols.length]};animation-delay:${-Math.random()*14}s`;wc.appendChild(b)}
+const horses=['🐎','🐴','🎅','🐎','🦄','🐎'];
+function herd(el,n,dur){for(let i=0;i<n;i++){const s=document.createElement('span');s.style.setProperty('--s',(30+Math.random()*30)+'px');s.style.setProperty('--d',dur+Math.random()*3+'s');s.style.setProperty('--dl',(-Math.random()*dur)+'s');s.innerHTML='<b>'+horses[i%horses.length]+'</b>';el.appendChild(s)}}
+herd(document.getElementById('h1'),9,7);herd(document.getElementById('h2'),12,6);
+function confetti(){const c='🎨🖌️✏️📐🎅🐎✨💖🌈⭐🐴🎄';for(let i=0;i<70;i++){const s=document.createElement('span');s.className='conf';s.textContent=[...c][i%[...c].length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*24)+'px';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),9000)}}
+document.getElementById('btn').addEventListener('click',()=>{document.body.classList.add('open');confetti();setInterval(confetti,6000)});
+}</script>
 </body></html>

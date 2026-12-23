@@ -44,14 +44,27 @@ background:linear-gradient(90deg,#e8336f,#ff8a00,#e6b800,#18a875,#2b7fe0,#8b4fe0
 .santa{font-size:64px;line-height:1;margin-top:8px;animation:wob 1.4s ease-in-out infinite}
 @keyframes wob{50%{transform:rotate(10deg) translateY(-6px)}}
 .foot{margin-top:10px;font-weight:800}
-.herd{position:fixed;left:0;right:0;z-index:3;pointer-events:none;height:70px;display:none}
+.herd{position:fixed;left:0;right:0;z-index:1;pointer-events:none;height:70px;display:none}
 .open .herd{display:block}
 .herd span{position:absolute;font-size:var(--s);bottom:0;animation:gallop var(--d) linear infinite;animation-delay:var(--dl);transform:scaleX(-1)}
 @keyframes gallop{from{left:-15%}to{left:110%}}
 .herd span b{display:inline-block;animation:hop .35s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-12px)}}
-.conf{position:fixed;top:-6vh;z-index:3;pointer-events:none;animation:fall linear forwards}
+.conf{position:fixed;top:-6vh;z-index:1;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+
+.pinta{margin-top:26px;padding:20px 14px;border-radius:28px;background:#fffdf8ee;box-shadow:0 0 0 5px #fff,0 0 0 10px #8fc8ff,0 16px 40px #2b7fe033}
+.pinta h2{margin:0;font:clamp(30px,9vw,44px) Lobster,cursive;color:#2b7fe0}
+.hint{margin:2px 0 10px;font-weight:700;color:#7a1450}
+.pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.pal button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0003;cursor:pointer;background:var(--c)}
+.pal button[aria-pressed=true]{outline:4px solid #3a1030;outline-offset:2px;transform:scale(1.12)}
+.lienzo{position:relative;width:100%;aspect-ratio:600/480;border-radius:18px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 3px #eee}
+.lienzo canvas,.lienzo svg{position:absolute;inset:0;width:100%;height:100%}
+.lienzo canvas{touch-action:none;cursor:crosshair}.lienzo svg{pointer-events:none}
+.acc{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.acc button{font:700 16px system-ui;padding:12px 18px;min-height:44px;border-radius:99px;border:0;background:#7a1450;color:#fff;cursor:pointer}
+.acc button[aria-pressed=true]{background:#2b7fe0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div class="wc" id="wc"></div><div class="paper"></div>
@@ -74,7 +87,30 @@ background:linear-gradient(90deg,#e8336f,#ff8a00,#e6b800,#18a875,#2b7fe0,#8b4fe0
 <div class="de"><span class="para">DE</span></div>
 <div class="who">el Chino</div>
 <div class="foot">✨💖 Con todo mi amor 💖✨</div>
-</div></div>
+</div>
+<div class="pinta" id="pinta">
+<h2>🎨 ¡Pintá tu caballo!</h2>
+<p class="hint">Elegí un color y pasá el dedo</p>
+<div class="pal" id="pal"></div>
+<div class="lienzo">
+<canvas id="cv" width="600" height="480"></canvas>
+<svg viewBox="0 0 600 480" aria-hidden="true" fill="none" stroke="#3a1030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 250 C170 190 240 170 330 175 C400 180 440 200 445 250 C450 300 400 320 320 322 C240 324 170 310 170 250Z"/>
+<path d="M410 200 C420 160 430 120 455 95 L475 70 C500 60 535 75 545 100 C552 120 548 135 530 140 C510 145 495 140 480 150 C470 170 465 200 445 235"/>
+<path d="M470 72 L462 45 L485 62"/><path d="M500 64 L505 38 L515 66"/>
+<circle cx="508" cy="95" r="7" fill="#3a1030"/>
+<path d="M538 128 C530 132 522 130 518 126"/>
+<path d="M455 92 C430 95 420 120 418 150 C415 175 400 185 395 195 M465 80 C440 70 420 90 412 120"/>
+<path d="M210 300 L200 400 L225 402 L235 318"/><path d="M265 318 L262 405 L287 405 L292 320"/>
+<path d="M360 318 L365 405 L390 405 L392 312"/><path d="M415 290 L428 395 L452 392 L440 270"/>
+<path d="M196 400 h34 v14 h-34z M258 405 h34 v14 h-34z M361 405 h34 v14 h-34z M424 393 h33 v14 h-33z" fill="#3a1030"/>
+<path d="M175 235 C130 225 100 250 95 290 C92 320 110 345 130 350 C120 320 125 290 150 270"/>
+<path d="M260 230 C275 215 300 215 315 230" stroke-width="4"/>
+</svg>
+</div>
+<div class="acc"><button type="button" id="goma">🧽 Goma</button><button type="button" id="borrar">🗑️ Empezar de nuevo</button></div>
+</div>
+</div>
 </main>
 <script>{
 const cols=['#ff7aa8','#ffb35c','#ffe26b','#7fdcb5','#7fb8ff','#b98cff','#ff9e9e','#9be7ff'];
@@ -85,6 +121,18 @@ const horses=['🐎','🐴','🎅','🐎','🦄','🐎'];
 function herd(el,n,dur){for(let i=0;i<n;i++){const s=document.createElement('span');s.style.setProperty('--s',(30+Math.random()*30)+'px');s.style.setProperty('--d',dur+Math.random()*3+'s');s.style.setProperty('--dl',(-Math.random()*dur)+'s');s.innerHTML='<b>'+horses[i%horses.length]+'</b>';el.appendChild(s)}}
 herd(document.getElementById('h1'),9,7);herd(document.getElementById('h2'),12,6);
 function confetti(){const c='🎨🖌️✏️📐🎅🐎✨💖🌈⭐🐴🎄';for(let i=0;i<70;i++){const s=document.createElement('span');s.className='conf';s.textContent=[...c][i%[...c].length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*24)+'px';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),9000)}}
+
+const P=['#e8336f','#ff8a00','#ffd23f','#18a875','#2b7fe0','#8b4fe0','#8b5a2b','#f5d6a8','#111','#ff9ec7'];
+let col=P[6],erase=false;const pal=document.getElementById('pal'),goma=document.getElementById('goma');
+P.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.setAttribute('aria-label','Color '+(i+1));b.setAttribute('aria-pressed',c===col);b.onclick=()=>{col=c;erase=false;goma.setAttribute('aria-pressed',false);pal.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};pal.appendChild(b)});
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';
+let last=null;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+function line(a,b){ctx.globalCompositeOperation=erase?'destination-out':'source-over';ctx.globalAlpha=erase?1:.75;ctx.strokeStyle=col;ctx.lineWidth=erase?50:34;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);last=pt(e);line(last,[last[0]+.1,last[1]])});
+cv.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);line(last,p);last=p});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>last=null));
+goma.onclick=()=>{erase=!erase;goma.setAttribute('aria-pressed',erase)};
+document.getElementById('borrar').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);
 document.getElementById('btn').addEventListener('click',()=>{document.body.classList.add('open');confetti();setInterval(confetti,6000)});
 }</script>
 </body></html>
